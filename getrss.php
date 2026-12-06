@@ -107,6 +107,23 @@ function printNews(string $link, string $title, string $description): void
     echo '</article>';
 }
 
+/**
+ * Clean a feed description: remove tracking/analytics blocks (script, iframe,
+ * noscript) together with their content, then strip leftover HTML and collapse
+ * whitespace. Some feeds (e.g. iProfesional) embed junk tracking code inside
+ * the description CDATA, which would otherwise show up as garbage text.
+ */
+function cleanDescription(string $desc): string
+{
+    // Remove script/iframe/noscript blocks including everything inside them.
+    $desc = preg_replace('/<(script|iframe|noscript)\b[^>]*>.*?<\/\1>/is', '', $desc);
+    // Strip any remaining HTML tags.
+    $desc = strip_tags($desc);
+    // Collapse whitespace and trim.
+    $desc = preg_replace('/\s+/', ' ', $desc);
+    return trim($desc);
+}
+
 function renderFeed(string $url): void
 {
     $xml = fetchFeed($url);
@@ -131,8 +148,8 @@ function renderFeed(string $url): void
         $link  = (string) ($item->link  ?? '');
         $title = (string) ($item->title ?? '(no title)');
         $desc  = (string) ($item->description ?? '');
-        // Strip leftover HTML from descriptions before re-escaping.
-        $desc = strip_tags($desc);
+        // Strip tracking blocks and leftover HTML before re-escaping.
+        $desc = cleanDescription($desc);
         printNews($link, $title, $desc);
     }
 }

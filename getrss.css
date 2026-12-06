@@ -130,6 +130,42 @@ body {
   to { transform: rotate(360deg); }
 }
 
+/* Dark mode — follows the browser/system color scheme */
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #c0c0c0;
+    background: #0b0c10;
+  }
+  .page-header {
+    background: #121417;
+    border-bottom-color: #2a2d33;
+  }
+  #rssList {
+    background: #121417;
+    border-color: #3d4148;
+    color: #c0c0c0;
+  }
+  .news-item {
+    border-bottom-color: #2a2d33;
+  }
+  .news-item h3 a {
+    color: #4fa3ff;
+  }
+  .news-item p {
+    color: #9aa0a6;
+  }
+  .loading, .error, .empty {
+    color: #8a8f98;
+  }
+  .error {
+    color: #ff6b6b;
+  }
+  .spinner {
+    border-color: #3a3d43;
+    border-top-color: #4fa3ff;
+  }
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .page-header .container {
